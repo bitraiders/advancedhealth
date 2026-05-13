@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Advanced Health · Armando Rodriguez</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0a0908;
+    --bg-deep: #050403;
+    --surface: #15110c;
+    --surface-hi: #1d1811;
+    --gold: #D4B16A;
+    --gold-bright: #EAC97E;
+    --gold-dim: #8A7340;
+    --gold-deep: #5c4a25;
+    --cream: #F5EDD6;
+    --muted: #8a7f6b;
+    --line: #2e2616;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg-deep);
+    color: var(--cream);
+    font-family: 'Manrope', system-ui, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  .display { font-family: 'Cormorant Garamond', 'Times New Roman', serif; }
+  .body { font-family: 'Manrope', sans-serif; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+  a { color: inherit; text-decoration: none; }
+  ul { list-style: none; }
+
+  /* Nav */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background: rgba(10, 9, 8, 0.78);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: 1280px; margin: 0 auto;
+    padding: 20px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-links { display: none; gap: 36px; align-items: center; }
+  @media (min-width: 768px) { .nav-links { display: flex; } }
+  .nav-link {
+    font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--muted); transition: color 0.3s; position: relative; padding-bottom: 4px;
+  }
+  .nav-link:hover { color: var(--gold); }
+  .nav-link.active { color: var(--gold); }
+  .nav-link.active::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: -8px;
+    height: 1px; background: var(--gold);
+  }
+  .nav-phone { display: none; }
+  @media (min-width: 1024px) { .nav-phone { display: inline-flex; align-items: center; } }
+  .nav-phone .btn {
+    padding: 10px 22px; font-size: 10px; letter-spacing: 0.28em;
+  }
+
+  /* Logo */
+  .logo { display: flex; align-items: center; gap: 12px; }
+  .logo-text { display: flex; flex-direction: column; line-height: 1; }
+  .logo-main {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; letter-spacing: 0.22em; font-weight: 600; color: var(--gold);
+  }
+  .logo-sub {
+    font-size: 11px; letter-spacing: 0.48em; margin-top: 4px; color: var(--gold-dim);
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-block;
+    padding: 16px 40px; font-size: 13px; letter-spacing: 0.32em;
+    text-transform: uppercase; font-weight: 600;
+    transition: all 0.5s;
+    color: var(--bg-deep);
+    background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 50%, var(--gold-dim) 100%);
+    box-shadow: 0 0 0 1px var(--gold-deep), 0 20px 40px -20px rgba(212,177,106,0.4);
+  }
+  .btn:hover { letter-spacing: 0.42em; }
+  .btn-outline {
+    background: transparent; color: var(--gold);
+    border: 1px solid var(--gold);
+    box-shadow: none;
+  }
+  .btn-outline:hover { background: rgba(212,177,106,0.08); }
+
+  /* Sections / helpers */
+  section { position: relative; overflow: hidden; }
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+  .container-sm { max-width: 896px; margin: 0 auto; padding: 0 24px; }
+  .container-xs { max-width: 768px; margin: 0 auto; padding: 0 24px; }
+
+  .eyebrow {
+    font-size: 10px; letter-spacing: 0.5em; text-transform: uppercase;
+    color: var(--gold-dim); margin-bottom: 16px;
+  }
+
+  /* Divider */
+  .orn-divider {
+    display: flex; align-items: center; justify-content: center; gap: 16px;
+    margin: 40px auto; width: 100%;
+  }
+  .orn-divider .line {
+    flex: 1; height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold-dim), transparent);
+  }
+  .orn-divider .label {
+    font-size: 10px; letter-spacing: 0.42em; color: var(--gold-dim); text-transform: uppercase;
+  }
+
+  /* Backgrounds */
+  .stardust::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.15;
+    background:
+      radial-gradient(ellipse at 20% 30%, var(--gold) 0%, transparent 40%),
+      radial-gradient(ellipse at 85% 70%, var(--gold-dim) 0%, transparent 50%);
+  }
+  .stardust::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(rgba(212,177,106,0.22) 0.6px, transparent 0.6px);
+    background-size: 32px 32px;
+    opacity: 0.45;
+  }
+  .speck {
+    position: absolute; border-radius: 50%; pointer-events: none;
+    background: var(--gold); opacity: 0.6;
+  }
+
+  /* Hero mountain scene */
+  .mnt-scene {
+    position: absolute; bottom: 0; left: 0; width: 100%; height: 55%;
+    pointer-events: none;
+  }
+
+  /* HOME */
+  .hero {
+    min-height: 92vh; background: var(--bg-deep);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-inner {
+    position: relative; z-index: 10;
+    max-width: 960px; padding: 96px 24px 128px; text-align: center;
+  }
+  .hero-eyebrow {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    margin-bottom: 28px; opacity: 0.8;
+  }
+  .hero-eyebrow .hline { height: 1px; width: 40px; background: var(--gold-dim); }
+  .hero-eyebrow span {
+    font-size: 10px; letter-spacing: 0.5em; text-transform: uppercase; color: var(--gold-dim);
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(48px, 8vw, 104px);
+    line-height: 0.95;
+    margin-bottom: 32px;
+    color: var(--cream);
+  }
+  .gold-italic {
+    font-style: italic;
+    background: linear-gradient(135deg, #EAC97E 0%, #D4B16A 45%, #8A7340 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .hero p.lead {
+    max-width: 560px; margin: 0 auto 40px;
+    font-size: 15px; line-height: 1.7; color: var(--muted);
+  }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+  .hero-trust {
+    margin-top: 80px; display: flex; flex-wrap: wrap; gap: 32px;
+    justify-content: center; opacity: 0.7;
+  }
+  .trust-item { display: flex; align-items: center; gap: 8px; }
+  .trust-item .diamond { color: var(--gold); }
+  .trust-item span:last-child {
+    font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--cream);
+  }
+
+  /* Promise strip */
+  .promise {
+    padding: 96px 0; background: var(--bg);
+  }
+  .section-head {
+    text-align: center; margin-bottom: 64px;
+  }
+  .section-head h2 {
+    font-family: 'Cormorant Garamond', serif; font-weight: 300;
+    font-size: clamp(32px, 5vw, 52px); color: var(--cream);
+  }
+  .section-head em { color: var(--gold); font-style: italic; }
+  .promise-grid {
+    display: grid; grid-template-columns: 1fr; gap: 1px;
+    background: var(--line);
+  }
+  @media (min-width: 768px) { .promise-grid { grid-template-columns: repeat(3, 1fr); } }
+  .promise-card {
+    padding: 40px; background: var(--bg); transition: background 0.5s;
+  }
+  .promise-card:hover { background: var(--surface); }
+  .promise-card svg { margin-bottom: 24px; }
+  .promise-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; margin-bottom: 12px; color: var(--cream);
+  }
+  .promise-card p { font-size: 14px; line-height: 1.7; color: var(--muted); }
+
+  /* Quote band */
+  .quote-band {
+    padding: 112px 0; background: var(--bg-deep); text-align: center;
+  }
+  .quote-band::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.2;
+    background: radial-gradient(circle at 50% 50%, var(--gold) 0%, transparent 40%);
+  }
+  .quote-band .container-sm { position: relative; }
+  .quote-band blockquote {
+    font-family: 'Cormorant Garamond', serif; font-weight: 300; font-style: italic;
+    font-size: clamp(24px, 4vw, 40px); line-height: 1.3; color: var(--cream);
+  }
+  .quote-band .attr {
+    font-size: 12px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold-dim);
+  }
+
+  /* CTA */
+  .cta-section {
+    padding: 96px 0; background: var(--bg); text-align: center;
+  }
+  .cta-section h2 {
+    font-family: 'Cormorant Garamond', serif; font-weight: 300;
+    font-size: clamp(32px, 5vw, 56px); color: var(--cream); margin-bottom: 24px;
+  }
+  .cta-section p { max-width: 560px; margin: 0 auto 40px; color: var(--muted); line-height: 1.7; }
+  .cta-buttons { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+
+  /* About */
+  .about-intro {
+    padding: 112px 24px 96px;
+  }
+  .about-grid {
+    position: relative; z-index: 10;
+    max-width: 1280px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr; gap: 64px; align-items: center;
+  }
+  @media (min-width: 768px) { .about-grid { grid-template-columns: 1fr 1fr; } }
+  .about-grid h1 {
+    font-family: 'Cormorant Garamond', serif; font-weight: 300;
+    font-size: clamp(44px, 6vw, 76px); line-height: 1; margin: 24px 0 32px; color: var(--cream);
+  }
+  .about-grid p { font-size: 15px; line-height: 1.8; color: var(--cream); margin-bottom: 24px; }
+  .about-grid p.dim { color: var(--muted); }
+  .vet-row { display: flex; align-items: center; gap: 16px; margin-top: 40px; }
+  .vet-row h3 { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--gold); }
+  .vet-row p { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); margin: 0; }
+
+  /* Portrait frame */
+  .portrait-wrap {
+    display: flex; justify-content: center;
+  }
+  .portrait-max { width: 100%; max-width: 420px; }
+  .portrait-outer {
+    padding: 12px; border-radius: 4px;
+    background: linear-gradient(135deg, var(--gold-bright), var(--gold-deep));
+    box-shadow: 0 40px 80px -20px rgba(0,0,0,0.8), 0 0 0 1px var(--gold-deep);
+  }
+  .portrait-mid { padding: 8px; background: var(--bg-deep); }
+  .portrait-inner {
+    aspect-ratio: 3/4;
+    background: linear-gradient(180deg, var(--surface) 0%, var(--bg-deep) 100%);
+    border: 1px solid var(--gold-dim);
+    position: relative; overflow: hidden;
+  }
+  .portrait-caption {
+    font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase;
+    text-align: center; margin-top: 24px; color: var(--gold-dim);
+  }
+
+  /* Values */
+  .values {
+    padding: 96px 0; background: var(--bg);
+  }
+  .values-grid {
+    display: grid; grid-template-columns: 1fr; gap: 40px;
+  }
+  @media (min-width: 768px) { .values-grid { grid-template-columns: repeat(3, 1fr); } }
+  .value-card { padding-left: 24px; border-left: 1px solid var(--gold-dim); position: relative; }
+  .value-num {
+    font-family: 'Cormorant Garamond', serif; font-size: 52px; line-height: 1;
+    color: var(--gold-dim); margin-bottom: 12px;
+  }
+  .value-card h3 {
+    font-family: 'Cormorant Garamond', serif; font-size: 26px; color: var(--gold); margin-bottom: 12px;
+  }
+  .value-card p { font-size: 14px; line-height: 1.8; color: var(--muted); }
+
+  /* States */
+  .states {
+    padding: 96px 0; background: var(--bg-deep); text-align: center;
+  }
+  .states-h {
+    font-family: 'Cormorant Garamond', serif; font-weight: 300; font-style: italic;
+    font-size: clamp(28px, 4vw, 44px); color: var(--cream); margin-bottom: 8px;
+  }
+  .states-h span { color: var(--gold); font-style: italic; }
+  .states-list {
+    font-family: 'Cormorant Garamond', serif; font-size: 20px;
+    letter-spacing: 0.18em; line-height: 2; color: var(--cream);
+  }
+  .states-row { display: flex; justify-content: center; align-items: center; gap: 16px; flex-wrap: wrap; }
+  @media (min-width: 768px) { .states-row { gap: 20px; } }
+  .states-row .st { color: var(--gold); }
+  .states-row .dot { color: var(--gold-dim); }
+
+  /* Expect */
+  .expect-hero {
+    padding: 112px 24px 64px; text-align: center;
+  }
+  .expect-hero .container-xs { position: relative; z-index: 10; }
+  .expect-hero h1 {
+    font-family: 'Cormorant Garamond', serif; font-weight: 300;
+    font-size: clamp(44px, 6.5vw, 84px); line-height: 1; margin-bottom: 32px; color: var(--cream);
+  }
+  .expect-hero p { font-size: 16px; line-height: 1.8; color: var(--muted); max-width: 560px; margin: 0 auto; }
+
+  .steps {
+    padding: 64px 0; background: var(--bg);
+  }
+  .step {
+    position: relative; display: grid; grid-template-columns: auto 1fr;
+    gap: 32px; padding-bottom: 64px;
+  }
+  @media (min-width: 768px) { .step { gap: 48px; } }
+  .step-rail { display: flex; flex-direction: column; align-items: center; }
+  .step-num {
+    position: relative; display: flex; align-items: center; justify-content: center;
+    width: 70px; height: 70px;
+    border: 1.5px solid var(--gold);
+    background: var(--bg);
+    border-radius: 50%;
+    font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 26px; color: var(--gold);
+  }
+  .step-num::after {
+    content: ''; position: absolute; inset: -6px;
+    border: 1px solid var(--gold-dim); border-radius: 50%; opacity: 0.5;
+  }
+  .step-rail-line {
+    flex: 1; width: 1px; margin-top: 16px; min-height: 80px;
+    background: linear-gradient(to bottom, var(--gold-dim), transparent);
+  }
+  .step-body { padding-top: 8px; }
+  .step-body .sub {
+    font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--gold-dim); margin-bottom: 8px;
+  }
+  .step-body h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px; margin-bottom: 16px; line-height: 1.1; color: var(--cream);
+  }
+  @media (min-width: 768px) { .step-body h2 { font-size: 42px; } }
+  .step-body p { font-size: 15px; line-height: 1.9; max-width: 640px; color: var(--muted); }
+
+  .prep {
+    padding: 80px 0; background: var(--bg-deep);
+  }
+  .prep .section-head h2 { font-size: clamp(28px, 4vw, 44px); }
+  .prep-grid {
+    display: grid; grid-template-columns: 1fr; gap: 16px;
+  }
+  @media (min-width: 768px) { .prep-grid { grid-template-columns: 1fr 1fr; } }
+  .prep-item {
+    display: flex; gap: 16px; padding: 20px;
+    background: var(--surface); border-left: 2px solid var(--gold-dim);
+  }
+  .prep-item .bullet {
+    font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--gold);
+    margin-top: -2px;
+  }
+  .prep-item p { font-size: 14px; line-height: 1.7; color: var(--cream); }
+
+  /* Referral */
+  .ref-hero {
+    padding: 96px 0 80px; text-align: center; min-height: 70vh;
+  }
+  .ref-hero .container-sm { position: relative; z-index: 10; }
+  .ref-hero h1 {
+    font-family: 'Cormorant Garamond', serif; font-weight: 300;
+    font-size: clamp(48px, 8vw, 108px); line-height: 1; margin-bottom: 16px; color: var(--cream);
+  }
+  .ref-hero h1 em {
+    font-style: italic;
+    background: linear-gradient(135deg, #EAC97E, #D4B16A, #8A7340);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .ref-hero p.sub {
+    max-width: 560px; margin: 24px auto 48px;
+    font-size: 16px; line-height: 1.8; color: var(--muted);
+  }
+  .ref-hero p.sub .em-gold { color: var(--gold); }
+
+  .cash-bill { position: absolute; opacity: 0.5; pointer-events: none; }
+
+  .offer-grid {
+    display: grid; grid-template-columns: 1fr; gap: 24px; max-width: 768px; margin: 0 auto;
+  }
+  @media (min-width: 640px) { .offer-grid { grid-template-columns: 1fr 1fr; gap: 40px; } }
+  .offer-card {
+    position: relative; padding: 4px; border-radius: 16px;
+    background: linear-gradient(135deg, var(--gold-bright), var(--gold-deep));
+    box-shadow: 0 30px 60px -20px rgba(212,177,106,0.3);
+  }
+  .offer-inner {
+    position: relative; padding: 48px 32px; text-align: center; overflow: hidden;
+    background: radial-gradient(ellipse at top, var(--surface-hi), var(--bg-deep) 80%);
+    border-radius: 14px;
+  }
+  .offer-get {
+    font-size: 11px; letter-spacing: 0.4em; text-transform: uppercase;
+    margin-bottom: 20px; color: var(--gold-dim);
+  }
+  .offer-amount {
+    font-family: 'Cormorant Garamond', serif; font-weight: 300;
+    font-size: clamp(64px, 10vw, 96px); line-height: 1; margin-bottom: 12px;
+    background: linear-gradient(180deg, #EAC97E 0%, #D4B16A 60%, #8A7340 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .offer-for {
+    font-family: 'Cormorant Garamond', serif; font-size: 22px; margin-top: 16px; color: var(--cream);
+  }
+  .offer-note {
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    margin-top: 12px; color: var(--gold-dim);
+  }
+
+  .ref-steps {
+    padding: 96px 0; background: var(--bg);
+  }
+  .ref-steps-grid {
+    display: grid; grid-template-columns: 1fr; gap: 40px;
+  }
+  @media (min-width: 768px) { .ref-steps-grid { grid-template-columns: repeat(3, 1fr); } }
+  .ref-step { text-align: center; }
+  .ref-step-num {
+    margin: 0 auto 24px; display: flex; align-items: center; justify-content: center;
+    width: 80px; height: 80px;
+    border: 1px solid var(--gold-dim); border-radius: 50%;
+    font-family: 'Cormorant Garamond', serif; font-size: 30px; color: var(--gold);
+  }
+  .ref-step h3 {
+    font-family: 'Cormorant Garamond', serif; font-size: 26px;
+    margin-bottom: 12px; color: var(--cream);
+  }
+  .ref-step p { font-size: 14px; line-height: 1.8; color: var(--muted); }
+
+  .fine-print {
+    padding: 80px 0; background: var(--bg-deep);
+  }
+  .fine-box {
+    padding: 40px; background: var(--surface); border: 1px solid var(--line);
+  }
+  .fine-box .eyebrow { margin-bottom: 16px; }
+  .fine-box ul li {
+    display: flex; gap: 12px; font-size: 13px; line-height: 1.7;
+    color: var(--cream); margin-bottom: 12px;
+  }
+  .fine-box ul li:last-child { margin-bottom: 0; }
+  .fine-box ul li .diamond { color: var(--gold); }
+
+  /* Footer */
+  footer {
+    padding: 64px 24px; background: var(--bg-deep);
+    border-top: 1px solid var(--line);
+  }
+  .foot-grid {
+    max-width: 1280px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr; gap: 40px; margin-bottom: 48px;
+  }
+  @media (min-width: 768px) { .foot-grid { grid-template-columns: repeat(3, 1fr); } }
+  .foot-grid p { font-size: 13px; line-height: 1.8; color: var(--muted); margin-top: 20px; max-width: 320px; }
+  .foot-grid h4 {
+    font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--gold-dim); margin-bottom: 16px; font-weight: 500;
+  }
+  .foot-grid .name { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--cream); margin: 0 0 4px; }
+  .foot-grid .role { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin: 0 0 16px; }
+  .foot-grid .cnt { font-size: 14px; color: var(--cream); margin: 0 0 4px; max-width: none; }
+  .foot-bottom {
+    max-width: 1280px; margin: 0 auto; padding-top: 32px;
+    border-top: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .foot-bottom p { font-size: 11px; color: var(--gold-dim); }
+  .foot-bottom .tag { letter-spacing: 0.4em; text-transform: uppercase; font-size: 10px; }
+
+  /* Page transitions */
+  .page { animation: fade 0.6s ease-out; }
+  .page.hidden { display: none; }
+  @keyframes fade {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="nav-inner">
+    <button class="logo" onclick="showPage('home')">
+      <svg width="44" height="35" viewBox="0 0 120 96" fill="none">
+        <defs>
+          <linearGradient id="gg-nav" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#EAC97E"/>
+            <stop offset="55%" stop-color="#D4B16A"/>
+            <stop offset="100%" stop-color="#8A7340"/>
+          </linearGradient>
+        </defs>
+        <line x1="25" y1="25" x2="19" y2="19" stroke="url(#gg-nav)" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="33" y1="21" x2="30" y2="13" stroke="url(#gg-nav)" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="42" y1="17" x2="42" y2="8" stroke="url(#gg-nav)" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="51" y1="21" x2="54" y2="13" stroke="url(#gg-nav)" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="59" y1="25" x2="65" y2="19" stroke="url(#gg-nav)" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="42" cy="28" r="6.5" fill="url(#gg-nav)"/>
+        <path d="M 22 45 Q 26 38 30 44 Q 28 48 22 45 Z" fill="url(#gg-nav)" opacity="0.85"/>
+        <path d="M 4 82 L 28 48 L 46 68 L 66 36 L 90 64 L 116 82 Z" fill="url(#gg-nav)"/>
+        <path d="M 20 82 L 40 58 L 58 70 L 80 48 L 102 72 L 116 82 Z" fill="#0a0908" opacity="0.55"/>
+      </svg>
+      <div class="logo-text">
+        <span class="logo-main">ADVANCED</span>
+        <span class="logo-sub">HEALTH</span>
+      </div>
+    </button>
+    <nav class="nav-links">
+      <button class="nav-link active" data-link="home" onclick="showPage('home')">Home</button>
+      <button class="nav-link" data-link="about" onclick="showPage('about')">About</button>
+      <button class="nav-link" data-link="expect" onclick="showPage('expect')">What to Expect</button>
+      <button class="nav-link" data-link="referral" onclick="showPage('referral')">Referral</button>
+    </nav>
+    <div class="nav-phone">
+      <a href="https://calendly.com/mandohealth" target="_blank" rel="noopener" class="btn">Book a Call</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HOME ============ -->
+<main id="page-home" class="page">
+  <!-- HERO -->
+  <section class="hero stardust">
+    <!-- mountain scene -->
+    <svg class="mnt-scene" viewBox="0 0 1400 400" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="mntBack" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3a2f1f" stop-opacity="0.45"/>
+          <stop offset="100%" stop-color="#0a0908" stop-opacity="1"/>
+        </linearGradient>
+        <linearGradient id="mntMid" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#5c4a25" stop-opacity="0.6"/>
+          <stop offset="100%" stop-color="#0a0908" stop-opacity="1"/>
+        </linearGradient>
+        <linearGradient id="mntFront" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#15110c" stop-opacity="1"/>
+          <stop offset="100%" stop-color="#050403" stop-opacity="1"/>
+        </linearGradient>
+        <radialGradient id="sunGlow" cx="50%" cy="60%" r="50%">
+          <stop offset="0%" stop-color="#EAC97E" stop-opacity="0.3"/>
+          <stop offset="100%" stop-color="#EAC97E" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="700" cy="380" rx="500" ry="250" fill="url(#sunGlow)"/>
+      <path d="M 0 400 L 0 240 L 150 140 L 310 220 L 450 100 L 600 200 L 780 80 L 950 210 L 1120 130 L 1280 220 L 1400 170 L 1400 400 Z" fill="url(#mntBack)"/>
+      <path d="M 0 400 L 0 290 L 180 200 L 340 270 L 520 180 L 700 260 L 870 190 L 1060 280 L 1240 210 L 1400 280 L 1400 400 Z" fill="url(#mntMid)"/>
+      <path d="M 0 400 L 0 340 L 220 270 L 420 320 L 620 260 L 820 320 L 1020 270 L 1220 330 L 1400 290 L 1400 400 Z" fill="url(#mntFront)"/>
+    </svg>
+
+    <div class="hero-inner">
+      <div class="hero-eyebrow">
+        <span class="hline"></span>
+        <span>Veteran-Owned · Nationwide</span>
+        <span class="hline"></span>
+      </div>
+      <h1>
+        Called to <span class="gold-italic">Serve.</span><br/>
+        Committed to <span class="gold-italic">Care.</span>
+      </h1>
+      <p class="lead">Health insurance is confusing. I make it simple. Personalized plans, straight answers, and a licensed advisor in your corner — from first question to final claim.</p>
+      <div class="hero-ctas">
+        <button class="btn" onclick="showPage('expect')">Get a Quote</button>
+        <button class="btn btn-outline" onclick="showPage('about')">Meet Armando</button>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-item"><span class="diamond">◆</span><span>31 States Licensed</span></div>
+        <div class="trust-item"><span class="diamond">◆</span><span>ACA · Private · Supplemental</span></div>
+        <div class="trust-item"><span class="diamond">◆</span><span>No Cost to You</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMISE -->
+  <section class="promise">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">The Promise</p>
+        <h2>Coverage built on <em>trust</em>, not transactions.</h2>
+      </div>
+      <div class="promise-grid">
+        <div class="promise-card">
+          <svg width="48" height="48" viewBox="0 0 100 100">
+            <path d="M 20 60 Q 50 30 80 60" stroke="#D4B16A" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>
+          <h3>Listen First</h3>
+          <p>Before I quote anything, I learn what matters — your doctors, your meds, your budget, your people.</p>
+        </div>
+        <div class="promise-card">
+          <svg width="48" height="48" viewBox="0 0 100 100">
+            <path d="M 20 70 L 40 40 L 60 55 L 80 25" stroke="#D4B16A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3>Plan Honestly</h3>
+          <p>I compare your real options across carriers. The right plan isn't always the cheapest — it's the one that actually protects you.</p>
+        </div>
+        <div class="promise-card">
+          <svg width="48" height="48" viewBox="0 0 100 100">
+            <path d="M 30 25 L 70 25 L 70 50 Q 70 68 50 75 Q 30 68 30 50 Z" stroke="#D4B16A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3>Stand Watch</h3>
+          <p>Claims questions, annual renewals, life changes — I'm still your advisor after you enroll. That's the job.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE BAND -->
+  <section class="quote-band">
+    <div class="container-sm">
+      <svg width="40" height="30" viewBox="0 0 40 30" style="margin: 0 auto 32px; opacity: 0.6; display: block;">
+        <path d="M 5 25 Q 0 15 5 5 L 15 5 L 10 15 L 15 15 L 15 25 Z M 25 25 Q 20 15 25 5 L 35 5 L 30 15 L 35 15 L 35 25 Z" fill="#D4B16A"/>
+      </svg>
+      <blockquote>
+        As each has received a gift, use it to serve one another,
+        <span style="color: var(--gold);">as good stewards of God's varied grace.</span>
+      </blockquote>
+      <div class="orn-divider">
+        <div class="line"></div>
+        <svg width="22" height="8" viewBox="0 0 22 8">
+          <path d="M 1 4 L 8 4 M 11 1 L 11 7 M 14 4 L 21 4" stroke="#D4B16A" stroke-width="1" stroke-linecap="round"/>
+          <circle cx="11" cy="4" r="1.5" fill="#D4B16A"/>
+        </svg>
+        <div class="line"></div>
+      </div>
+      <p class="attr">1 Peter 4:10</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container-sm">
+      <h2>Let's find your plan.</h2>
+      <p>A 15-minute call is all it takes. No pressure, no cost, no awkward sales script.</p>
+      <button class="btn" onclick="showPage('expect')">Book Your Consultation</button>
+    </div>
+  </section>
+</main>
+
+<!-- ============ ABOUT ============ -->
+<main id="page-about" class="page hidden">
+  <section class="about-intro stardust">
+    <div class="about-grid">
+      <div>
+        <p class="eyebrow">Meet Your Advisor</p>
+        <h1>Armando<br/><em class="gold-italic">Rodriguez</em></h1>
+        <p>Before I was a health advisor, I was a soldier. The habits that made me good at one make me good at the other — show up, listen hard, do what you said you'd do, and never leave someone without backup.</p>
+        <p class="dim">I started Advanced Health because I watched too many good people get steered into bad plans by folks who didn't understand their lives. My clients aren't case numbers. They're families, small business owners, retirees, and neighbors who deserve a human on the other end of the phone.</p>
+        <div class="vet-row">
+          <svg width="68" height="68" viewBox="0 0 100 100" fill="none">
+            <defs>
+              <linearGradient id="vb" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#EAC97E"/>
+                <stop offset="100%" stop-color="#8A7340"/>
+              </linearGradient>
+            </defs>
+            <path d="M 20 50 Q 12 40 18 28 M 18 30 Q 22 34 22 38 M 16 38 Q 20 42 20 46 M 14 46 Q 18 50 18 54 M 16 54 Q 20 58 20 62 M 20 62 Q 24 66 24 70" stroke="url(#vb)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M 80 50 Q 88 40 82 28 M 82 30 Q 78 34 78 38 M 84 38 Q 80 42 80 46 M 86 46 Q 82 50 82 54 M 84 54 Q 80 58 80 62 M 80 62 Q 76 66 76 70" stroke="url(#vb)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M 30 26 L 70 26 L 70 55 Q 70 72 50 80 Q 30 72 30 55 Z" fill="#0a0908" stroke="url(#vb)" stroke-width="1.8"/>
+            <path d="M 35 35 l 1.5 3 l 3 0.3 l -2.3 2 l 0.8 3 l -3 -1.8 l -3 1.8 l 0.8 -3 l -2.3 -2 l 3 -0.3 Z" fill="url(#vb)"/>
+            <path d="M 50 35 l 1.5 3 l 3 0.3 l -2.3 2 l 0.8 3 l -3 -1.8 l -3 1.8 l 0.8 -3 l -2.3 -2 l 3 -0.3 Z" fill="url(#vb)"/>
+            <path d="M 65 35 l 1.5 3 l 3 0.3 l -2.3 2 l 0.8 3 l -3 -1.8 l -3 1.8 l 0.8 -3 l -2.3 -2 l 3 -0.3 Z" fill="url(#vb)"/>
+            <rect x="36" y="50" width="28" height="3" fill="url(#vb)" opacity="0.9"/>
+            <rect x="36" y="55" width="28" height="3" fill="#7a1818"/>
+            <rect x="36" y="60" width="28" height="3" fill="url(#vb)" opacity="0.9"/>
+            <rect x="36" y="65" width="28" height="3" fill="#7a1818"/>
+          </svg>
+          <div>
+            <h3>U.S. Veteran</h3>
+            <p>Service Before Self</p>
+          </div>
+        </div>
+      </div>
+      <div class="portrait-wrap">
+        <div class="portrait-max">
+          <div class="portrait-outer">
+            <div class="portrait-mid">
+              <div class="portrait-inner">
+                <img src="20FB0F63-361A-440E-ACF7-D4AFF3903F32.PNG" alt="Armando Rodriguez" style="width: 100%; height: 100%; object-fit: cover; display: block;"/>
+              </div>
+            </div>
+          </div>
+          <p class="portrait-caption">Est. Health Advisory · Tampa Bay</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="values">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">What Guides Me</p>
+        <h2>Three things, every time.</h2>
+      </div>
+      <div class="values-grid">
+        <div class="value-card">
+          <p class="value-num">01</p>
+          <h3>Integrity</h3>
+          <p>If a plan isn't right for you, I'll tell you — even if it means I don't get paid. That's not a sales tactic. That's the whole business.</p>
+        </div>
+        <div class="value-card">
+          <p class="value-num">02</p>
+          <h3>Clarity</h3>
+          <p>No jargon. No fine-print ambushes. I translate insurance into plain English so you can make the decision with confidence.</p>
+        </div>
+        <div class="value-card">
+          <p class="value-num">03</p>
+          <h3>Presence</h3>
+          <p>I answer the phone. I return the text. I show up when the claim gets denied or the provider gets dropped. That's the minimum.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="states">
+    <div class="container-sm">
+      <svg width="60" height="36" viewBox="0 0 100 60" style="margin: 0 auto 24px; display: block;">
+        <path d="M 10 50 L 30 20 L 50 35 L 70 15 L 90 45 L 90 50 Z" fill="#D4B16A" opacity="0.9"/>
+      </svg>
+      <p class="eyebrow" style="text-align: center;">Licensed States</p>
+      <h2 class="states-h">Serving families in <span>31 states</span></h2>
+      <div class="orn-divider">
+        <div class="line"></div>
+        <svg width="22" height="8" viewBox="0 0 22 8">
+          <path d="M 1 4 L 8 4 M 11 1 L 11 7 M 14 4 L 21 4" stroke="#D4B16A" stroke-width="1" stroke-linecap="round"/>
+          <circle cx="11" cy="4" r="1.5" fill="#D4B16A"/>
+        </svg>
+        <div class="line"></div>
+      </div>
+      <div class="states-list">
+        <div class="states-row"><span class="st">AL</span><span class="dot">·</span><span class="st">AR</span><span class="dot">·</span><span class="st">CO</span><span class="dot">·</span><span class="st">DE</span><span class="dot">·</span><span class="st">FL</span><span class="dot">·</span><span class="st">GA</span><span class="dot">·</span><span class="st">IL</span><span class="dot">·</span><span class="st">IA</span></div>
+        <div class="states-row"><span class="st">IN</span><span class="dot">·</span><span class="st">KS</span><span class="dot">·</span><span class="st">KY</span><span class="dot">·</span><span class="st">LA</span><span class="dot">·</span><span class="st">MD</span><span class="dot">·</span><span class="st">MI</span><span class="dot">·</span><span class="st">MO</span><span class="dot">·</span><span class="st">MS</span></div>
+        <div class="states-row"><span class="st">MT</span><span class="dot">·</span><span class="st">NE</span><span class="dot">·</span><span class="st">NC</span><span class="dot">·</span><span class="st">NV</span><span class="dot">·</span><span class="st">OH</span><span class="dot">·</span><span class="st">OK</span><span class="dot">·</span><span class="st">SC</span><span class="dot">·</span><span class="st">SD</span></div>
+        <div class="states-row"><span class="st">TN</span><span class="dot">·</span><span class="st">TX</span><span class="dot">·</span><span class="st">UT</span><span class="dot">·</span><span class="st">VA</span><span class="dot">·</span><span class="st">WI</span><span class="dot">·</span><span class="st">WV</span><span class="dot">·</span><span class="st">WY</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ WHAT TO EXPECT ============ -->
+<main id="page-expect" class="page hidden">
+  <section class="expect-hero stardust">
+    <div class="container-xs">
+      <p class="eyebrow">The Process</p>
+      <h1>What to <em class="gold-italic">Expect</em></h1>
+      <p>Four stages. Clear expectations. No surprises. Here's exactly what working with me looks like — from hello to year five.</p>
+    </div>
+  </section>
+
+  <section class="steps">
+    <div class="container-xs">
+      <div class="step">
+        <div class="step-rail">
+          <div class="step-num">I</div>
+          <div class="step-rail-line"></div>
+        </div>
+        <div class="step-body">
+          <p class="sub">15–20 minutes · No cost · No commitment</p>
+          <h2>The Discovery Call</h2>
+          <p>We talk. I ask about your doctors, prescriptions, family, budget, and what went wrong with your last plan. No forms yet, no pressure. Just a conversation.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-rail">
+          <div class="step-num">II</div>
+          <div class="step-rail-line"></div>
+        </div>
+        <div class="step-body">
+          <p class="sub">Within 24–48 hours</p>
+          <h2>The Plan Review</h2>
+          <p>I come back with 2–3 real options from carriers I trust, lined up side-by-side. Monthly cost, deductible, your network, your meds — all the numbers that actually matter, none of the marketing fluff.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-rail">
+          <div class="step-num">III</div>
+          <div class="step-rail-line"></div>
+        </div>
+        <div class="step-body">
+          <p class="sub">~20 minutes together</p>
+          <h2>The Enrollment</h2>
+          <p>When you're ready, we enroll together — on a call or over a secure link. I walk you through every signature. You get confirmation in writing, your ID cards, and my cell.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-rail">
+          <div class="step-num">IV</div>
+        </div>
+        <div class="step-body">
+          <p class="sub">As long as you're on the plan</p>
+          <h2>The Long Haul</h2>
+          <p>Claim gets denied? Text me. Doctor drops out of network? Text me. Open enrollment rolls around? I'm already reviewing your options. This is the part most agents skip. I don't.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prep">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Come Prepared</p>
+        <h2>Things I'll ask on the first call.</h2>
+      </div>
+      <div class="prep-grid">
+        <div class="prep-item"><span class="bullet">·</span><p>Who are the people on the plan (ages, general health)?</p></div>
+        <div class="prep-item"><span class="bullet">·</span><p>Do you have doctors or specialists you want to keep?</p></div>
+        <div class="prep-item"><span class="bullet">·</span><p>Any regular prescriptions — brand name or generic?</p></div>
+        <div class="prep-item"><span class="bullet">·</span><p>What's your monthly budget range, honestly?</p></div>
+        <div class="prep-item"><span class="bullet">·</span><p>Are you self-employed, between jobs, or post-retirement?</p></div>
+        <div class="prep-item"><span class="bullet">·</span><p>What frustrated you most about your last plan?</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container-sm">
+      <h2>Ready when you are.</h2>
+      <p>Text, call, or email — whichever feels easier. I answer all three.</p>
+      <div class="cta-buttons">
+        <a href="tel:9036689508" class="btn">Text (903) 668-9508</a>
+        <button class="btn btn-outline" onclick="showPage('referral')">See Referral Program</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ REFERRAL ============ -->
+<main id="page-referral" class="page hidden">
+  <section class="ref-hero stardust">
+    <!-- Cash bills -->
+    <svg class="cash-bill" style="width: 90px; top: 18%; left: 6%; transform: rotate(-14deg);" viewBox="0 0 80 38">
+      <rect x="1" y="1" width="78" height="36" rx="2" fill="#2a5c3a" stroke="#8A7340" stroke-width="0.5"/>
+      <circle cx="40" cy="19" r="10" fill="none" stroke="#D4B16A" stroke-width="0.6"/>
+      <text x="40" y="23" text-anchor="middle" font-size="9" fill="#D4B16A" font-family="serif" font-weight="700">$</text>
+      <text x="8" y="10" font-size="4" fill="#D4B16A" font-family="serif">100</text>
+      <text x="66" y="34" font-size="4" fill="#D4B16A" font-family="serif">100</text>
+    </svg>
+    <svg class="cash-bill" style="width: 72px; top: 55%; left: 3%; transform: rotate(18deg);" viewBox="0 0 80 38">
+      <rect x="1" y="1" width="78" height="36" rx="2" fill="#2a5c3a" stroke="#8A7340" stroke-width="0.5"/>
+      <circle cx="40" cy="19" r="10" fill="none" stroke="#D4B16A" stroke-width="0.6"/>
+      <text x="40" y="23" text-anchor="middle" font-size="9" fill="#D4B16A" font-family="serif" font-weight="700">$</text>
+    </svg>
+    <svg class="cash-bill" style="width: 80px; top: 30%; right: 5%; transform: rotate(22deg);" viewBox="0 0 80 38">
+      <rect x="1" y="1" width="78" height="36" rx="2" fill="#2a5c3a" stroke="#8A7340" stroke-width="0.5"/>
+      <circle cx="40" cy="19" r="10" fill="none" stroke="#D4B16A" stroke-width="0.6"/>
+      <text x="40" y="23" text-anchor="middle" font-size="9" fill="#D4B16A" font-family="serif" font-weight="700">$</text>
+      <text x="8" y="10" font-size="4" fill="#D4B16A" font-family="serif">50</text>
+      <text x="66" y="34" font-size="4" fill="#D4B16A" font-family="serif">50</text>
+    </svg>
+    <svg class="cash-bill" style="width: 96px; top: 65%; right: 8%; transform: rotate(-8deg);" viewBox="0 0 80 38">
+      <rect x="1" y="1" width="78" height="36" rx="2" fill="#2a5c3a" stroke="#8A7340" stroke-width="0.5"/>
+      <circle cx="40" cy="19" r="10" fill="none" stroke="#D4B16A" stroke-width="0.6"/>
+      <text x="40" y="23" text-anchor="middle" font-size="9" fill="#D4B16A" font-family="serif" font-weight="700">$</text>
+      <text x="8" y="10" font-size="4" fill="#D4B16A" font-family="serif">100</text>
+    </svg>
+
+    <div class="container-sm">
+      <p class="eyebrow">Client Appreciation</p>
+      <h1><em>Referral</em><br/>Program</h1>
+      <p class="sub">Earn cash for helping friends and family get better health insurance. When someone you refer enrolls in a health plan — <span class="em-gold">you get paid.</span></p>
+      <div class="offer-grid">
+        <div class="offer-card">
+          <div class="offer-inner">
+            <p class="offer-get">Get</p>
+            <p class="offer-amount">$50</p>
+            <p class="offer-for">For Individuals</p>
+            <p class="offer-note">Per individual who enrolls</p>
+          </div>
+        </div>
+        <div class="offer-card">
+          <div class="offer-inner">
+            <p class="offer-get">Get</p>
+            <p class="offer-amount">$100</p>
+            <p class="offer-for">For Families</p>
+            <p class="offer-note">Per family plan that enrolls</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ref-steps">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">How It Works</p>
+        <h2>Three steps. That's it.</h2>
+      </div>
+      <div class="ref-steps-grid">
+        <div class="ref-step">
+          <div class="ref-step-num">01</div>
+          <h3>Send Them My Way</h3>
+          <p>Text them my number, share my link, or just make an intro. No codes, no forms, no weird apps.</p>
+        </div>
+        <div class="ref-step">
+          <div class="ref-step-num">02</div>
+          <h3>They Enroll</h3>
+          <p>We have the same kind of call I'd have with anyone. If a plan fits, they enroll. If not, no harm done.</p>
+        </div>
+        <div class="ref-step">
+          <div class="ref-step-num">03</div>
+          <h3>You Get Paid</h3>
+          <p>$50 for an individual, $100 for a family — sent to you within 14 days of the enrollment taking effect.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fine-print">
+    <div class="container-xs">
+      <div class="fine-box">
+        <p class="eyebrow">The Fine Print, In Plain English</p>
+        <ul>
+          <li><span class="diamond">◆</span><span>Referral reward is paid after the referred person's plan is active and past its first premium.</span></li>
+          <li><span class="diamond">◆</span><span>No limit on how many people you can refer. Refer ten, get paid ten times.</span></li>
+          <li><span class="diamond">◆</span><span>Rewards are paid via Zelle, Venmo, CashApp, or check — your choice.</span></li>
+          <li><span class="diamond">◆</span><span>This isn't a commission split. It's a thank-you from me, paid from my pocket.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container-sm">
+      <h2>Know someone who needs a better plan?</h2>
+      <p>Send them my way. I'll take great care of them — and you'll get paid for the intro.</p>
+      <a href="sms:9036689508" class="btn">Message Now</a>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="foot-grid">
+    <div>
+      <div class="logo">
+        <svg width="42" height="33" viewBox="0 0 120 96" fill="none">
+          <defs>
+            <linearGradient id="gg-f" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#EAC97E"/>
+              <stop offset="55%" stop-color="#D4B16A"/>
+              <stop offset="100%" stop-color="#8A7340"/>
+            </linearGradient>
+          </defs>
+          <circle cx="42" cy="28" r="6.5" fill="url(#gg-f)"/>
+          <path d="M 22 45 Q 26 38 30 44 Q 28 48 22 45 Z" fill="url(#gg-f)" opacity="0.85"/>
+          <path d="M 4 82 L 28 48 L 46 68 L 66 36 L 90 64 L 116 82 Z" fill="url(#gg-f)"/>
+          <path d="M 20 82 L 40 58 L 58 70 L 80 48 L 102 72 L 116 82 Z" fill="#0a0908" opacity="0.55"/>
+        </svg>
+        <div class="logo-text">
+          <span class="logo-main">ADVANCED</span>
+          <span class="logo-sub">HEALTH</span>
+        </div>
+      </div>
+      <p>Independent health insurance advisory. Built on service, committed to care.</p>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p class="name">Armando Rodriguez</p>
+      <p class="role">Health Advisor</p>
+      <p class="cnt">✆ (903) 668-9508</p>
+      <p class="cnt">✉ MandoHealth@gmail.com</p>
+    </div>
+    <div>
+      <h4>Service Area</h4>
+      <p>Licensed in 31 states across the United States. Based in Tampa Bay, Florida. Serving individuals, families, and small businesses nationwide.</p>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <p>© 2026 Advanced Health · Armando Rodriguez</p>
+    <p class="tag">Called to Serve · Committed to Care</p>
+  </div>
+</footer>
+
+<script>
+  // Generate stardust specks
+  (function seedSpecks() {
+    document.querySelectorAll('.stardust').forEach(el => {
+      for (let i = 0; i < 24; i++) {
+        const s = document.createElement('span');
+        const size = (i % 3) + 1;
+        s.className = 'speck';
+        s.style.left = ((i * 37) % 100) + '%';
+        s.style.top = ((i * 53) % 100) + '%';
+        s.style.width = size + 'px';
+        s.style.height = size + 'px';
+        s.style.boxShadow = '0 0 ' + (size * 3) + 'px #D4B16A';
+        el.appendChild(s);
+      }
+    });
+  })();
+
+  function showPage(name) {
+    ['home','about','expect','referral'].forEach(p => {
+      const page = document.getElementById('page-' + p);
+      if (p === name) page.classList.remove('hidden');
+      else page.classList.add('hidden');
+    });
+    document.querySelectorAll('.nav-link').forEach(l => {
+      if (l.dataset.link === name) l.classList.add('active');
+      else l.classList.remove('active');
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
